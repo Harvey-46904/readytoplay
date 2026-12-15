@@ -44,4 +44,31 @@ class User extends Authenticatable
     protected $casts = [
         'trial_ends_at' => 'datetime',
     ];
+
+    public function equipos()
+{
+    return $this->belongsToMany(
+        Equipo::class,
+        'equipo_jugador',
+        'user_id',
+        'equipo_id'
+    );
+}
+
+public function scopeJugadores($query)
+{
+    return $query->whereIn('users.id', function ($subquery) {
+        $subquery->select('user_id')
+            ->from('user_roles')
+            ->where('role_id', 7);
+    });
+}
+
+public function movimientosPuntos()
+{
+    return $this->hasMany(
+        MovimientoPunto::class,
+        'user_id'
+    );
+}
 }

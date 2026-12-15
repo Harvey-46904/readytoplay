@@ -18,5 +18,10 @@ class Torneo extends Model
         'organizador',
         'slug'
     ];
+
+    public function jornadas()
+{
+    return $this->hasMany(Jornada::class);
+}
 }
 

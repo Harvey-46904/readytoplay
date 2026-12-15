@@ -31,35 +31,40 @@
     position:absolute;
     inset:0;
 }
-.marquee{
+.marquee {
     width: 100%;
     overflow: hidden;
     position: relative;
 }
 
-.marquee-track{
+.marquee-track {
     display: flex;
     align-items: center;
     gap: 40px;
-
     width: max-content;
+    white-space: nowrap;
 
     animation: marquee 20s linear infinite;
 }
 
-.marquee-track img{
+.marquee-track img {
     height: 80px;
     width: auto;
     object-fit: contain;
 }
 
-@keyframes marquee{
-    from{
-        transform: translateX(0);
+.equipo-item {
+    text-align: center;
+}
+
+/* Animación */
+@keyframes marquee {
+    0% {
+        transform: translateX(100vw);
     }
 
-    to{
-        transform: translateX(-50%);
+    100% {
+        transform: translateX(-100%);
     }
 }
 
@@ -88,4 +93,310 @@
     background-repeat: no-repeat;
 
     min-height: 100vh;
+}
+
+
+/* HERO CARRUSEL */
+#heroCarousel,
+#heroCarousel .carousel-inner,
+#heroCarousel .carousel-item {
+    width: 100%;
+}
+
+.hero-slide {
+    height: 600px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.85),
+        rgba(0, 0, 0, 0.45),
+        rgba(0, 0, 0, 0.25)
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    padding: 30px 15px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 21px;
+    max-width: 750px;
+    margin: 0 auto 30px;
+}
+
+#heroCarousel .carousel-indicators li {
+    width: 35px;
+    height: 5px;
+    border-radius: 5px;
+}
+
+/* MÓVILES */
+@media (max-width: 768px) {
+    .hero-slide {
+        height: 480px;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .hero-content p {
+        font-size: 17px;
+    }
+}
+
+.partido-card {
+    background: #f8f9fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 18px 10px;
+    transition: all .2s ease;
+}
+
+.partido-card:hover {
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgba(0,0,0,.08);
+}
+
+.partido-hora {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.partido-equipo {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 5px 0;
+}
+
+.partido-vs {
+    font-size: 18px;
+    font-weight: 800;
+    color: #999;
+}
+
+.partido-marcador {
+    font-size: 27px;
+    font-weight: 900;
+    color: #555;
+}
+
+.marcador-ganador {
+    color: #28a745;
+}
+
+.marcador-separador {
+    color: #aaa;
+    padding: 0 5px;
+}
+
+.equipo-ganador {
+    color: #28a745;
+}
+
+.equipo-perdedor {
+    color: #999;
+}
+
+@media(max-width: 768px) {
+    .partido-card {
+        padding: 15px 5px;
+    }
+
+    .partido-equipo {
+        font-size: 13px;
+    }
+
+    .partido-marcador {
+        font-size: 22px;
+    }
+
+    .partido-hora {
+        font-size: 12px;
+    }
+}
+
+
+.partido-card {
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.partido-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    background-color: #343a40 !important;
+    text-decoration: none;
+}
+.live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #dc3545;
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 5px 9px;
+    border-radius: 20px;
+    margin-left: 6px;
+    animation: live-pulse 1.2s infinite;
+}
+
+.live-dot {
+    width: 7px;
+    height: 7px;
+    background: #fff;
+    border-radius: 50%;
+    animation: live-blink 0.8s infinite;
+}
+
+@keyframes live-blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.2;
+    }
+}
+
+@keyframes live-pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 rgba(220, 53, 69, 0);
+    }
+    50% {
+        box-shadow: 0 0 10px rgba(220, 53, 69, 0.8);
+    }
+}
+
+ .jornada-card {
+            background: #000000;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 20px;
+            transition: .2s;
+        }
+
+        .jornada-card:hover {
+            transform: translateY(-3px);
+            background: #263252;
+        }
+
+        .btn-jugar {
+            background: #7045d8;
+            color: white;
+            border-radius: 8px;
+            padding: 10px 22px;
+        }
+
+        .btn-jugar:hover {
+            color: white;
+            background: #8259ed;
+        }
+
+        .badge-activa {
+            background: #168754;
+            padding: 6px 10px;
+            border-radius: 20px;
+        }
+
+        .bg-blacknew {
+    --bs-bg-opacity: 1;
+    background-color: rgba(75, 87, 100, 0.32) !important;
+}
+
+
+
+a {
+    text-decoration: none !important;
+}
+
+/* CARRUSEL COMPACTO READYTOPLAY */
+.rtp-mini-hero {
+    margin-bottom: 22px;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid rgba(0,229,139,.35);
+}
+
+.rtp-mini-hero .hero-slide {
+    height: 230px;
+    min-height: 230px;
+    background-position: center;
+    background-size: cover;
+}
+
+.rtp-mini-hero .hero-content {
+    padding-top: 35px;
+    padding-bottom: 35px;
+}
+
+.rtp-mini-hero .hero-content h1 {
+    font-size: 27px;
+    font-weight: 900;
+}
+
+.rtp-mini-hero .hero-content h2 {
+    font-size: 22px;
+}
+
+.rtp-mini-hero .hero-content p {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.rtp-mini-hero .hero-content .btn {
+    font-size: 13px;
+    padding: 8px 22px !important;
+}
+
+.rtp-mini-hero .carousel-indicators {
+    margin-bottom: 8px;
+}
+
+@media(max-width:576px) {
+    .rtp-mini-hero .hero-slide {
+        height: 175px;
+        min-height: 175px;
+    }
+
+    .rtp-mini-hero .hero-content {
+        padding: 20px 35px;
+    }
+
+    .rtp-mini-hero .hero-content h1 {
+        font-size: 21px;
+    }
+
+    .rtp-mini-hero .hero-content h2 {
+        font-size: 17px;
+    }
+
+    .rtp-mini-hero .hero-content p {
+        font-size: 12px;
+    }
 }

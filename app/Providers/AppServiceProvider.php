@@ -10,6 +10,11 @@ use App\Observers\EquipoObserver;
 
 use App\Models\Torneo;
 use App\Observers\TorneoObserver;
+
+use App\Models\JugadorLevel;
+use App\Observers\JugadorLevelObserver;
+
+use TCG\Voyager\Facades\Voyager;
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -29,9 +34,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        //botones
+        Voyager::addAction(\App\Actions\CrearPartido::class);
+        Voyager::addAction(\App\Actions\EventosPartido::class);
+        Voyager::addAction(\App\Actions\CrearJornadas::class);
+        //observadores
          Equipo::observe(EquipoObserver::class);
           Torneo::observe(TorneoObserver::class);
-
+        JugadorLevel::observe(JugadorLevelObserver::class);
         if ($this->app->environment() == 'production') {
             $this->app['request']->server->set('HTTPS', true);
         }

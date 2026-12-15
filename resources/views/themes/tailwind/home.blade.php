@@ -5,19 +5,104 @@
 
 
 <!-- HERO -->
-<section class="hero" id="inicio">
-  <div class="container text-center">
-    <h1>Bienvenido a <span class="green">ReadytoPlay</span></h1>
-    <p class="lead mt-4 mb-4">
-      La plataforma definitiva para seguir deportes locales, rankings,
-      árbitros, puntuaciones y votaciones de jugadores.
-    </p>
 
-    <a href="#ranking" class="btn btn-green btn-lg px-5">
-      Explorar Rankings
-    </a>
-  </div>
+
+<section id="inicio">
+
+    @if($banners->count() > 0)
+
+        <div id="heroCarousel"
+             class="carousel slide carousel-fade"
+             data-ride="carousel"
+             data-interval="5000"
+             data-pause="hover">
+
+            <!-- Indicadores dinámicos -->
+            <ol class="carousel-indicators">
+                @foreach($banners as $key => $banner)
+                    <li data-target="#heroCarousel"
+                        data-slide-to="{{ $key }}"
+                        class="{{ $key == 0 ? 'active' : '' }}">
+                    </li>
+                @endforeach
+            </ol>
+
+            <div class="carousel-inner">
+
+                @foreach($banners as $key => $banner)
+
+                    <div class="carousel-item {{ $key == 0 ? 'active' : '' }}">
+
+                        <div class="hero-slide"
+                             style="background-image: url('{{ Voyager::image($banner->imagen) }}');">
+
+                            <div class="hero-overlay"></div>
+
+                            <div class="container hero-content text-center">
+
+                                @if($banner->texto_principal)
+                                    <h1>
+                                        {{ $banner->texto_principal }}
+                                    </h1>
+                                @endif
+
+                                @if($banner->texto_secundario)
+                                    <h2 class="green">
+                                        {{ $banner->texto_secundario }}
+                                    </h2>
+                                @endif
+
+                                @if($banner->parrafo)
+                                    <p class="lead">
+                                        {{ $banner->parrafo }}
+                                    </p>
+                                @endif
+
+                                @if($banner->activar_boton && $banner->texto_boton && $banner->url_boton)
+                                    <a href="{{ $banner->url_boton }}"
+                                       class="btn btn-green btn-lg px-5">
+                                        {{ $banner->texto_boton }}
+                                    </a>
+                                @endif
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                @endforeach
+
+            </div>
+
+            <!-- Flechas -->
+            @if($banners->count() > 1)
+
+                <a class="carousel-control-prev"
+                   href="#heroCarousel"
+                   role="button"
+                   data-slide="prev">
+
+                    <span class="carousel-control-prev-icon"></span>
+                </a>
+
+                <a class="carousel-control-next"
+                   href="#heroCarousel"
+                   role="button"
+                   data-slide="next">
+
+                    <span class="carousel-control-next-icon"></span>
+                </a>
+
+            @endif
+
+        </div>
+
+    @endif
+
 </section>
+
+
 
 <!-- FEATURES -->
 <section class="py-5 bg-black" id="ranking">
@@ -115,7 +200,7 @@
       </div>
 
     </div>
-     <div class="row align-items-center">
+    <div class="row align-items-center">
       <div class="col-lg-6 text-center mt-4 mt-lg-0">
         <img src="{{ Voyager::image('img/arbitro.png') }}" class="img-fluid rounded shadow" alt="Jugador">
       </div>
@@ -140,37 +225,46 @@
 
 
 <!-- CONTACTO -->
-<section class="py-5 bg-black" id="contacto">
-  <div class="container">
-    <div class="text-center mb-5">
-      <h2 class="section-title green">Contacto</h2>
-      <p>¿Quieres registrar tu torneo o equipo?</p>
+
+<section class="py-5 bg-black text-center" id="contacto">
+    <div class="container py-4">
+
+        <div class="mx-auto" style="max-width: 750px;">
+
+            <span class="green fw-bold text-uppercase small">
+                ¡Hagamos equipo!
+            </span>
+
+            <h2 class="display-5 fw-bold text-white mt-3 mb-4">
+                ¿Tienes un torneo o equipo?
+                <span class="green">Queremos conocerlo.</span>
+            </h2>
+
+            <p class="text-white-50 fs-5 mb-4">
+                En ReadytoPlay queremos impulsar el deporte y conectar
+                a jugadores, equipos y organizadores.
+                Escríbenos y descubre cómo llevar tu torneo o equipo
+                al siguiente nivel.
+            </p>
+
+            <a href="https://wa.me/573024352326?text=Hola%2C%20quiero%20conocer%20m%C3%A1s%20sobre%20ReadytoPlay.%20Me%20interesa%20registrar%20mi%20torneo%20o%20equipo."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-green btn-lg px-5 py-3 rounded-pill fw-bold">
+
+                <i class="bi bi-whatsapp me-2"></i>
+                Hablemos por WhatsApp
+
+            </a>
+
+            <p class="text-secondary small mt-3 mb-0">
+                Estamos listos para ayudarte a comenzar.
+            </p>
+
+        </div>
+
     </div>
-
-    <div class="row justify-content-center">
-      <div class="col-lg-8">
-        <form>
-          <div class="mb-3">
-            <input type="text" class="form-control" placeholder="Nombre">
-          </div>
-
-          <div class="mb-3">
-            <input type="email" class="form-control" placeholder="Correo electrónico">
-          </div>
-
-          <div class="mb-3">
-            <textarea class="form-control" rows="5" placeholder="Mensaje"></textarea>
-          </div>
-
-          <div class="text-center">
-            <button class="btn btn-green btn-lg">
-              Enviar Mensaje
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
 </section>
+
 
 @endsection

@@ -4,7 +4,7 @@ namespace Wave\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
-
+use DB; 
 class HomeController extends Controller
 {
 
@@ -29,7 +29,7 @@ class HomeController extends Controller
             'type'          => 'website'
 
         ];
-
-        return view('theme::home', compact('seo'));
+        $banners = DB::table('banners')->where('status', 1)->get();
+        return view('theme::home', compact('seo', 'banners'));
     }
 }
